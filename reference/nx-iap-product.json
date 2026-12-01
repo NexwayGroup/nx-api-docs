@@ -77,12 +77,21 @@
                         "deprecated": true,
                         "type": "string"
                     },
+                    "inheritedCustomFields": {
+                        "additionalProperties": {},
+                        "readOnly": true,
+                        "type": "object"
+                    },
                     "lastUpdateReason": {
                         "type": "string"
                     },
                     "originalId": {
                         "type": "string",
                         "writeOnly": true
+                    },
+                    "parentId": {
+                        "description": "Custom fields document used as the base. Values in this document override the parent or add fields the parent does not have.",
+                        "type": "string"
                     },
                     "updateDate": {
                         "deprecated": true,
@@ -7690,6 +7699,130 @@
                     "Product"
                 ],
                 "x-operationWeight": "400"
+            }
+        },
+        "/products/{id}/customFields/detach": {
+            "post": {
+                "description": "Copy the resolved parent and variant custom field values onto the variant document and clear its parentId. Later parent changes are no longer applied.",
+                "operationId": "detachCustomFields",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Product"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Detach custom fields",
+                "tags": [
+                    "Product"
+                ]
+            }
+        },
+        "/products/{id}/customFields/inherit": {
+            "post": {
+                "description": "Point the variant custom fields document at the parent document and drop variant values that exist on the parent. Fields that exist only on the variant are kept.",
+                "operationId": "inheritCustomFields",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Product"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Inherit custom fields",
+                "tags": [
+                    "Product"
+                ]
             }
         },
         "/products/{id}/nextgeneration": {
