@@ -4,6 +4,7 @@
             "AppleDomainAssociation": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -15,6 +16,7 @@
                         "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "key": {
@@ -31,6 +33,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -43,6 +46,7 @@
                         "type": "string"
                     },
                     "jsonPath": {
+                        "minLength": 1,
                         "type": "string"
                     },
                     "level": {
@@ -61,6 +65,7 @@
                         "type": "string"
                     },
                     "name": {
+                        "minLength": 1,
                         "type": "string"
                     },
                     "type": {
@@ -195,9 +200,7 @@
                     "resourceType": {
                         "type": "string"
                     },
-                    "specific": {
-                        "type": "object"
-                    }
+                    "specific": {}
                 },
                 "type": "object"
             },
@@ -219,10 +222,12 @@
                 "properties": {
                     "maxAllowedMandate": {
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "multiplyBy": {
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "useMandateValue": {
@@ -331,6 +336,9 @@
                         "type": "string"
                     },
                     "eCommercePartner": {
+                        "type": "string"
+                    },
+                    "ecommercePartner": {
                         "type": "string"
                     },
                     "eligibleEndUserTypes": {
@@ -458,7 +466,10 @@
                             "COMPANY_PERSONAL"
                         ],
                         "example": "PERSONAL",
-                        "type": "string"
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     },
                     "rankedPaymentTabs": {
                         "description": "Ranked list of payment tabs",
@@ -494,6 +505,7 @@
                     "hostname": {
                         "description": "Hostname",
                         "example": "www.domain.com",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "pathPrefix": {
@@ -527,6 +539,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -557,6 +572,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -583,6 +601,7 @@
                         "items": {
                             "type": "string"
                         },
+                        "minItems": 1,
                         "type": "array",
                         "uniqueItems": true
                     },
@@ -597,14 +616,19 @@
                             ],
                             "type": "string"
                         },
-                        "type": "array",
+                        "type": [
+                            "array",
+                            "null"
+                        ],
                         "uniqueItems": true
                     },
                     "layoutNames": {
                         "description": "Set of layout's name",
                         "items": {
+                            "minLength": 1,
                             "type": "string"
                         },
+                        "minItems": 1,
                         "type": "array",
                         "uniqueItems": true
                     },
@@ -613,6 +637,7 @@
                         "items": {
                             "type": "string"
                         },
+                        "minItems": 1,
                         "type": "array"
                     }
                 },
@@ -694,11 +719,13 @@
                     "bannerInvoice": {
                         "description": "Invoice banner",
                         "example": "https://www.domain.com/bannerInvoice/image.png",
+                        "pattern": "",
                         "type": "string"
                     },
                     "bannerOrderConfEmail": {
                         "description": "Order confirmation banner",
                         "example": "https://www.domain.com/bannerOrderConfEmail/image.png",
+                        "pattern": "",
                         "type": "string"
                     },
                     "baseProduct": {
@@ -737,10 +764,11 @@
                             "type": "array"
                         },
                         "description": "Cart field validation for specific stores",
-                        "example": "cartFieldsValidation",
+                        "example": "\"cartFieldsValidation\":{\"RESELLER\": [{\"name\": \"licenseHolderEmail\", \"cartJsonPath\": \", \"type\": \"B2B\", \"mandatoryFor\":\"B2B\"}]",
                         "type": "object"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -754,6 +782,7 @@
                     "defaultLocale": {
                         "description": "Store default locale",
                         "example": "fr-FR",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "deprecatedHostnames": {
@@ -778,6 +807,9 @@
                     "eCommercePartner": {
                         "description": "E-Commerce Partner",
                         "example": "AI Marche",
+                        "type": "string"
+                    },
+                    "ecommercePartner": {
                         "type": "string"
                     },
                     "eligibleEndUserTypes": {
@@ -845,6 +877,7 @@
                         "type": "array"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "installmentOptions": {
@@ -880,11 +913,13 @@
                     "logoFavicon": {
                         "description": "Favicon logo",
                         "example": "https://www.domain.com/logoFavicon/image.png",
+                        "pattern": "",
                         "type": "string"
                     },
                     "logoStore": {
                         "description": "Store logo",
                         "example": "https://www.domain.com/logo/image.png",
+                        "pattern": "",
                         "type": "string"
                     },
                     "mandateConfig": {
@@ -1009,6 +1044,7 @@
                     "storeWebsite": {
                         "description": "Store website",
                         "example": "https://www.domain.com",
+                        "pattern": "",
                         "type": "string"
                     },
                     "targetNonRecurrentPaymentMethodsForSubscriptions": {
@@ -1036,6 +1072,7 @@
                         "writeOnly": true
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -1545,6 +1582,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -1964,6 +2009,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -2103,6 +2156,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
