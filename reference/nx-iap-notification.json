@@ -1,75 +1,6 @@
 {
     "components": {
         "schemas": {
-            "EventMatcher": {
-                "description": "Notification definition's eventMatcher",
-                "properties": {
-                    "fact": {
-                        "description": "Event matcher's fact",
-                        "examples": [
-                            "updated"
-                        ],
-                        "type": "string"
-                    },
-                    "filters": {
-                        "description": "Event matcher's filters list",
-                        "examples": [
-                            "[{\"jsonPath\": \"$.what.delta.lifeCycleStatus\", \"value\": \"COMPLETED\"}]"
-                        ],
-                        "items": {
-                            "$ref": "#/components/schemas/EventMatcherFilter"
-                        },
-                        "type": "array"
-                    },
-                    "subject": {
-                        "description": "Event matcher's subject",
-                        "examples": [
-                            "order-v2"
-                        ],
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "fact",
-                    "subject"
-                ],
-                "type": "object"
-            },
-            "EventMatcherFilter": {
-                "description": "Event matcher's filters list",
-                "examples": [
-                    "[{\"jsonPath\": \"$.what.delta.lifeCycleStatus\", \"value\": \"COMPLETED\"}]"
-                ],
-                "properties": {
-                    "jsonPath": {
-                        "description": "Json path of the event matcher filter",
-                        "examples": [
-                            "$.what.delta.status"
-                        ],
-                        "type": "string"
-                    },
-                    "operator": {
-                        "default": "EQUALS",
-                        "description": "Operator for matching the value",
-                        "examples": [
-                            "EQUALS"
-                        ],
-                        "type": "string"
-                    },
-                    "value": {
-                        "description": "Value of the event matcher filter",
-                        "examples": [
-                            "COMPLETED"
-                        ],
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "jsonPath",
-                    "value"
-                ],
-                "type": "object"
-            },
             "ExceptionDetail": {
                 "properties": {
                     "errorType": {
@@ -84,9 +15,7 @@
                     "resourceType": {
                         "type": "string"
                     },
-                    "specific": {
-                        "type": "object"
-                    }
+                    "specific": {}
                 },
                 "type": "object"
             },
@@ -109,6 +38,46 @@
                     "tlsConfiguration": {
                         "$ref": "#/components/schemas/TlsConfig",
                         "description": "receiver tls configuration"
+                    }
+                },
+                "type": "object"
+            },
+            "ManualRetryRequest": {
+                "properties": {
+                    "notificationIds": {
+                        "description": "IDs of the notifications to retry (1 to 500)",
+                        "items": {
+                            "examples": [
+                                "c9d2d1a7-4a97-4d9d-8fec-cdf258534af0"
+                            ],
+                            "minLength": 1,
+                            "type": "string"
+                        },
+                        "maxItems": 500,
+                        "minItems": 1,
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "notificationIds"
+                ],
+                "type": "object"
+            },
+            "ManualRetryResponse": {
+                "properties": {
+                    "acceptedIds": {
+                        "description": "Notifications scheduled for one manual resend attempt by the retry job",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "skippedIds": {
+                        "description": "Notifications skipped because they do not exist, are not accessible to the caller, or are not in ERROR status (already delivered or in progress)",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
                     }
                 },
                 "type": "object"
@@ -141,6 +110,7 @@
             "Notification": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -192,14 +162,22 @@
                         "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
+                        "type": "string"
+                    },
+                    "lastManualTryTimestamp": {
+                        "description": "last manual retry date",
+                        "examples": [
+                            1516370825
+                        ],
                         "type": "string"
                     },
                     "lastTryTimestamp": {
                         "description": "last retry date",
                         "examples": [
-                            "1516370825"
+                            1516370825
                         ],
-                        "type": "number"
+                        "type": "string"
                     },
                     "lastUpdateReason": {
                         "type": "string"
@@ -225,6 +203,13 @@
                         ],
                         "type": "string"
                     },
+                    "manualRetryRequestedAt": {
+                        "description": "set when a manual retry has been requested and is waiting to be processed by the retry job",
+                        "examples": [
+                            1516370825
+                        ],
+                        "type": "string"
+                    },
                     "notificationDefinitionId": {
                         "description": "notification definition ID",
                         "examples": [
@@ -244,9 +229,7 @@
                         "writeOnly": true
                     },
                     "processedEvent": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "description": "content of the event",
                         "properties": {
                             "empty": {
@@ -258,25 +241,23 @@
                     "processingDate": {
                         "description": "event processing date",
                         "examples": [
-                            "1516370825"
+                            1516370825
                         ],
-                        "type": "number"
+                        "type": "string"
                     },
                     "retryCount": {
                         "description": "number of retry",
                         "examples": [
-                            "0"
+                            0
                         ],
-                        "format": "int32",
-                        "type": "integer"
+                        "type": "string"
                     },
                     "retryLeft": {
                         "description": "the remaining number of retries",
                         "examples": [
-                            "10"
+                            10
                         ],
-                        "format": "int32",
-                        "type": "integer"
+                        "type": "string"
                     },
                     "status": {
                         "description": "InProgress|Done|Error",
@@ -286,6 +267,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -310,6 +292,7 @@
             "NotificationDefinition": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -318,15 +301,16 @@
                         "type": "integer"
                     },
                     "eventMatcher": {
-                        "$ref": "#/components/schemas/EventMatcher",
-                        "description": "Notification definition's eventMatcher"
+                        "description": "Notification definition's eventMatcher",
+                        "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "internal": {
                         "description": "Whether this notification definition is intended for internal use",
-                        "type": "boolean"
+                        "type": "string"
                     },
                     "lastUpdateReason": {
                         "type": "string"
@@ -336,6 +320,7 @@
                         "examples": [
                             "$.involved.order-v2.id"
                         ],
+                        "minLength": 1,
                         "type": "string"
                     },
                     "name": {
@@ -343,17 +328,19 @@
                         "examples": [
                             "Order Completed"
                         ],
+                        "minLength": 1,
                         "type": "string"
                     },
                     "notificationPayload": {
-                        "$ref": "#/components/schemas/NotificationPayload",
-                        "description": "Notification definition's payload"
+                        "description": "Notification definition's payload",
+                        "type": "string"
                     },
                     "originalId": {
                         "type": "string",
                         "writeOnly": true
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -378,70 +365,11 @@
                     "timestamp": {
                         "description": "event error date",
                         "examples": [
-                            "1516370825"
-                        ],
-                        "type": "number"
-                    }
-                },
-                "type": "object"
-            },
-            "NotificationPayload": {
-                "description": "Notification definition's payload",
-                "properties": {
-                    "content": {
-                        "description": "Notification definition's content",
-                        "enum": [
-                            "ORDER",
-                            "SUBSCRIPTION",
-                            "ORDER_AND_SUBSCRIPTION",
-                            "RESELLER",
-                            "PAYMENT_METHOD_ADDED",
-                            "PAYMENT_METHOD_DELETED",
-                            "PAYMENT_METHOD_UPDATED",
-                            "SUBSCRIPTION_CREATED_PAYMENT_METHOD",
-                            "END_USER_CREATED",
-                            "END_USER_UPDATED",
-                            "END_USER_DELETED",
-                            "LICENSE_KEY_PACKAGE",
-                            "PRIVILEGE",
-                            "ROLE",
-                            "META_ROLE",
-                            "IDENTITY",
-                            "SKEEPERS_PURCHASE_EVENT",
-                            "ABANDONED_CART",
-                            "CONSENT_CREATED",
-                            "CONSENT_UPDATED",
-                            "DISCOUNT_PLAN_UPDATED",
-                            "SUBSCRIPTION_PAYMENT_METHOD_REPLAYABILITY_CHANGED",
-                            "TAX_RATE",
-                            "SCHEDULED_TAX_RATE",
-                            "CART"
-                        ],
-                        "examples": [
-                            "ORDER"
-                        ],
-                        "type": "string"
-                    },
-                    "subject": {
-                        "description": "Notification definition's subject",
-                        "examples": [
-                            "order"
-                        ],
-                        "type": "string"
-                    },
-                    "type": {
-                        "description": "Notification definition's type",
-                        "examples": [
-                            "completed"
+                            1516370825
                         ],
                         "type": "string"
                     }
                 },
-                "required": [
-                    "content",
-                    "subject",
-                    "type"
-                ],
                 "type": "object"
             },
             "Oauth2Config": {
@@ -462,10 +390,6 @@
                     },
                     "oauth2Type": {
                         "description": "oauth2 type",
-                        "enum": [
-                            "X_WWW_FORM_URLENCODED",
-                            "BASIC"
-                        ],
                         "examples": [
                             "BASIC"
                         ],
@@ -474,16 +398,11 @@
                     "scopes": {
                         "description": "list of scopes",
                         "examples": [
-                            "[\"provided\"]"
+                            [
+                                "provided"
+                            ]
                         ],
-                        "items": {
-                            "description": "list of scopes",
-                            "examples": [
-                                "[\"provided\"]"
-                            ],
-                            "type": "string"
-                        },
-                        "type": "array"
+                        "type": "string"
                     },
                     "tokenUrl": {
                         "description": "url of oauth2 authentication",
@@ -498,6 +417,7 @@
             "Receiver": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -516,7 +436,9 @@
                     "emails": {
                         "description": "Email which receives the notification's payload",
                         "examples": [
-                            "[\"test@test.com\"]"
+                            [
+                                "test@test.com"
+                            ]
                         ],
                         "type": "string"
                     },
@@ -525,6 +447,7 @@
                         "description": "http client configuration that may includes headers and client credential Oauth2 config"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -538,6 +461,7 @@
                         "examples": [
                             "Order Completed Receiver"
                         ],
+                        "minLength": 1,
                         "type": "string"
                     },
                     "notificationDefinitionIds": {
@@ -566,6 +490,7 @@
                         "type": "array"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -597,6 +522,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -627,6 +555,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -656,6 +587,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -3006,6 +2940,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -3237,6 +3179,78 @@
                 "x-operationWeight": "300"
             }
         },
+        "/notification/notifications/manual-retry": {
+            "post": {
+                "description": "Sends each notification in ERROR once more, on the next run of the retry job. Automatic retries are not affected. Notifications that are unknown, not accessible or not in ERROR are skipped.",
+                "operationId": "manualRetry",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ManualRetryRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ManualRetryResponse"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Manually resend notifications",
+                "tags": [
+                    "Notifications"
+                ]
+            }
+        },
         "/notification/notifications/send-entity": {
             "post": {
                 "operationId": "sendEntity",
@@ -3362,6 +3376,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
@@ -3774,6 +3796,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -3931,7 +3961,7 @@
         }
     ],
     "x-notification-reference": {
-        "generatedAt": "Mon Nov 30 11:44:04 GMT 2026",
+        "generatedAt": "Wed Dec 09 13:57:48 GMT 2026",
         "notificationDefinitions": {
             "Abandoned Cart Notification": {
                 "content": "ABANDONED_CART",
