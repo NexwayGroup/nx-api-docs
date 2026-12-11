@@ -2435,6 +2435,71 @@
                 "x-operationWeight": "210"
             }
         },
+        "/customers/public/{id}": {
+            "get": {
+                "description": "Get a customer with public access, by customer id",
+                "operationId": "getMy_1",
+                "parameters": [
+                    {
+                        "description": "Customer id",
+                        "example": "7d180bdd-3d82-41f5-8159-f0ab22ffb266",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PublicCustomer"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Get a customer",
+                "tags": [
+                    "Customer"
+                ],
+                "x-operationWeight": "210"
+            }
+        },
         "/customers/public/{id}/verify": {
             "post": {
                 "description": "Verify for given customer id, if the signed data is valid or not",
@@ -2528,71 +2593,6 @@
                     "Customer"
                 ],
                 "x-operationWeight": "200"
-            }
-        },
-        "/customers/public/{pathOrId}": {
-            "get": {
-                "description": "Get a customer with public access, by customer realm name or id",
-                "operationId": "getMy_1",
-                "parameters": [
-                    {
-                        "description": "Customer id, or the exact customer realm path",
-                        "example": "7d180bdd-3d82-41f5-8159-f0ab22ffb266 or A customer realm name",
-                        "in": "path",
-                        "name": "pathOrId",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/PublicCustomer"
-                                }
-                            }
-                        },
-                        "description": "Success"
-                    },
-                    "403": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Forbidden"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    },
-                    "500": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Failure"
-                    }
-                },
-                "summary": "Get a customer",
-                "tags": [
-                    "Customer"
-                ],
-                "x-operationWeight": "210"
             }
         },
         "/customers/sign": {
