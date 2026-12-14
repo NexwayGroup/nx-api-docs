@@ -294,280 +294,40 @@
             },
             "EndUser": {
                 "properties": {
-                    "acceptResellerPINUpdate": {
-                        "type": "boolean"
-                    },
-                    "accountCreated": {
-                        "type": "boolean"
-                    },
                     "anonymousEndUser": {
-                        "description": "The boolean is used in order to know if an end-user is anonymous or not",
-                        "example": true,
                         "type": "boolean"
-                    },
-                    "billingAddress": {
-                        "$ref": "#/components/schemas/Address",
-                        "description": "billing address",
-                        "readOnly": true
-                    },
-                    "birthDate": {
-                        "description": "Birth date",
-                        "example": "2002-01-09",
-                        "format": "date-time",
-                        "type": "string"
-                    },
-                    "captchaToken": {
-                        "type": "string",
-                        "writeOnly": true
                     },
                     "city": {
-                        "deprecated": true,
-                        "description": "City",
-                        "example": "Sens",
-                        "type": "string"
-                    },
-                    "cloneId": {
-                        "description": "end-user id from the clone which was cloned from this end-user",
-                        "example": "e8ba8d13-0736-47ae-80ad-1927ee88d658",
-                        "type": "string"
-                    },
-                    "clonedFromEndUser": {
-                        "description": "end-user id from where this end-user was cloned",
-                        "example": "e8ba8d13-0736-47ae-80ad-1927ee88d658",
-                        "type": "string"
-                    },
-                    "company": {
-                        "$ref": "#/components/schemas/Company",
-                        "description": "Company information"
-                    },
-                    "consumerType": {
-                        "description": "End user consumer type, company or personal",
-                        "example": "company",
                         "type": "string"
                     },
                     "country": {
-                        "description": "Country",
-                        "example": "FR",
-                        "type": "string"
-                    },
-                    "cpf": {
-                        "description": "CPF value",
-                        "example": "984.789.857-00",
-                        "type": "string"
-                    },
-                    "createDate": {
-                        "deprecated": true,
-                        "format": "date-time",
-                        "type": "string"
-                    },
-                    "customerId": {
-                        "type": "string"
-                    },
-                    "dbVersion": {
-                        "format": "int64",
-                        "type": "integer"
-                    },
-                    "defaultBillingAddressId": {
-                        "description": "default billing address Id",
-                        "type": "string"
-                    },
-                    "defaultShippingAddressId": {
-                        "description": "default shipping address Id",
                         "type": "string"
                     },
                     "email": {
-                        "description": "Email",
-                        "example": "jhon.doe@nexway.com",
-                        "format": "email",
-                        "maxLength": 150,
-                        "minLength": 6,
-                        "type": "string"
-                    },
-                    "emails": {
-                        "description": "List of emails sent to end user (contain: id, emailId, createDate, type)",
-                        "items": {
-                            "$ref": "#/components/schemas/Email"
-                        },
-                        "readOnly": true,
-                        "type": "array"
-                    },
-                    "enduserId": {
-                        "type": "string"
-                    },
-                    "externalId": {
-                        "description": "External ID",
                         "type": "string"
                     },
                     "firstName": {
-                        "description": "First name",
-                        "example": "John",
-                        "maxLength": 250,
-                        "minLength": 0,
-                        "type": "string"
-                    },
-                    "fullName": {
-                        "type": "string"
-                    },
-                    "groupId": {
-                        "description": "Group ID",
-                        "example": "0dc22c4e-a0a8-4817-80b0-0d568398cceb",
                         "type": "string"
                     },
                     "id": {
-                        "deprecated": true,
                         "type": "string"
-                    },
-                    "imported": {
-                        "description": "defined if the end user was imported from another platform",
-                        "type": "boolean"
-                    },
-                    "isClone": {
-                        "description": "it determines if an end-user is cloned or not",
-                        "example": true,
-                        "type": "boolean"
                     },
                     "lastName": {
-                        "description": "Last name",
-                        "example": "John",
-                        "maxLength": 250,
-                        "minLength": 0,
                         "type": "string"
                     },
-                    "lastUpdateReason": {
+                    "licenseHolderCompanyName": {
                         "type": "string"
                     },
-                    "locale": {
-                        "description": "Locale used by end user",
-                        "example": "fr-FR",
-                        "type": "string"
-                    },
-                    "login": {
-                        "deprecated": true,
-                        "description": "Login",
-                        "example": "jhon_doe",
-                        "type": "string"
-                    },
-                    "originalId": {
-                        "type": "string",
-                        "writeOnly": true
-                    },
-                    "phone": {
-                        "description": "Phone",
-                        "example": "0612345678",
-                        "type": "string"
-                    },
-                    "recipientCode": {
-                        "description": "Recipient Code, specially for Italy, San Marino and Vatican",
-                        "example": "0000000 for individual, 1234567 (7 characters) for company and 123456 (6 characters) for public administration",
-                        "type": "string"
-                    },
-                    "region": {
-                        "deprecated": true,
-                        "description": "Region",
-                        "example": "FR-MQ",
-                        "type": "string"
-                    },
-                    "regionName": {
-                        "deprecated": true,
-                        "description": "Region name",
-                        "example": "Occitanie",
-                        "type": "string"
-                    },
-                    "resellerTaxExemptionEligible": {
-                        "description": "Flag to indicate tax exemption eligibility for reseller",
-                        "example": true,
-                        "type": "boolean"
-                    },
-                    "resellerTaxExemptionExpirationDate": {
-                        "description": "End date when tax exemption for reseller is not eligible anymore",
-                        "example": "1756290932000",
-                        "format": "date-time",
-                        "type": "string"
-                    },
-                    "shippingAddress": {
-                        "$ref": "#/components/schemas/Address",
-                        "description": "shipping address",
-                        "readOnly": true
-                    },
-                    "status": {
-                        "description": "Status",
-                        "enum": [
-                            "ENABLED",
-                            "DISABLED"
-                        ],
-                        "example": "ENABLED, DISABLED",
-                        "readOnly": true,
-                        "type": "string"
-                    },
-                    "storeId": {
-                        "description": "Store ID",
-                        "example": "7242c416-541b-11eb-ae93-0242ac130002",
-                        "minLength": 1,
+                    "licenseHolderEmail": {
                         "type": "string"
                     },
                     "streetAddress": {
-                        "deprecated": true,
-                        "description": "Street address",
-                        "example": "2 cours tarb\u00e9, Appt B25",
-                        "type": "string"
-                    },
-                    "taxExemptionEligible": {
-                        "description": "Flag to indicate tax exemption eligibility",
-                        "example": true,
-                        "type": "boolean"
-                    },
-                    "title": {
-                        "description": "Title",
-                        "enum": [
-                            "MR",
-                            "MRS"
-                        ],
-                        "example": "MR, MRS",
-                        "type": "string"
-                    },
-                    "type": {
-                        "description": "Type",
-                        "enum": [
-                            "BUYER",
-                            "RESELLER",
-                            "PENDING_POST_REGISTRATION",
-                            "RESELLER_NOT_APPROVED",
-                            "RESELLER_DECLINED"
-                        ],
-                        "example": "BUYER, RESELLER, RESELLER_NOT_APPROVED, RESELLER_DECLINED",
-                        "type": "string"
-                    },
-                    "updateDate": {
-                        "deprecated": true,
-                        "format": "date-time",
-                        "type": "string"
-                    },
-                    "userName": {
-                        "type": "string"
-                    },
-                    "wallet": {
-                        "$ref": "#/components/schemas/Wallet",
-                        "description": "List of payment methods"
-                    },
-                    "website": {
-                        "description": "Web site of a customer",
-                        "example": "www.nexway.com",
                         "type": "string"
                     },
                     "zipCode": {
-                        "deprecated": true,
-                        "description": "Zip/postal code of town",
-                        "example": "75001",
                         "type": "string"
                     }
                 },
-                "required": [
-                    "city",
-                    "country",
-                    "email",
-                    "locale",
-                    "storeId"
-                ],
                 "type": "object"
             },
             "EndUserDTO": {
@@ -868,6 +628,84 @@
                     "locale",
                     "storeId"
                 ],
+                "type": "object"
+            },
+            "EndUserOrderDetail": {
+                "properties": {
+                    "createDate": {
+                        "format": "date-time",
+                        "type": "string"
+                    },
+                    "creditNoteIds": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "currency": {
+                        "properties": {
+                            "currencyCode": {
+                                "type": "string"
+                            },
+                            "defaultFractionDigits": {
+                                "format": "int32",
+                                "type": "integer"
+                            },
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "numericCode": {
+                                "format": "int32",
+                                "type": "integer"
+                            },
+                            "numericCodeAsString": {
+                                "type": "string"
+                            },
+                            "symbol": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "endUser": {
+                        "$ref": "#/components/schemas/EndUser"
+                    },
+                    "hasReceipt": {
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "invoiceId": {
+                        "type": "string"
+                    },
+                    "invoiceStatus": {
+                        "type": "string"
+                    },
+                    "lineItems": {
+                        "items": {
+                            "$ref": "#/components/schemas/LineItem"
+                        },
+                        "type": "array"
+                    },
+                    "paymentInstrument": {
+                        "$ref": "#/components/schemas/PaymentInstrument"
+                    },
+                    "paymentReceiptStatus": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "totalAmount": {
+                        "format": "double",
+                        "type": "number"
+                    },
+                    "transitionPaymentDate": {
+                        "format": "date-time",
+                        "type": "string"
+                    }
+                },
                 "type": "object"
             },
             "EndUserPortal": {
@@ -1612,6 +1450,14 @@
                 ],
                 "type": "object"
             },
+            "Item": {
+                "properties": {
+                    "activationCode": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
             "JsonNode": {
                 "properties": {
                     "array": {
@@ -1697,6 +1543,100 @@
                     },
                     "valueNode": {
                         "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "LineItem": {
+                "properties": {
+                    "activationFileFulfillment": {
+                        "type": "boolean"
+                    },
+                    "amount": {
+                        "format": "double",
+                        "type": "number"
+                    },
+                    "currency": {
+                        "properties": {
+                            "currencyCode": {
+                                "type": "string"
+                            },
+                            "defaultFractionDigits": {
+                                "format": "int32",
+                                "type": "integer"
+                            },
+                            "displayName": {
+                                "type": "string"
+                            },
+                            "numericCode": {
+                                "format": "int32",
+                                "type": "integer"
+                            },
+                            "numericCodeAsString": {
+                                "type": "string"
+                            },
+                            "symbol": {
+                                "type": "string"
+                            }
+                        },
+                        "type": "object"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/Item"
+                        },
+                        "type": "array"
+                    },
+                    "lifeTime": {
+                        "type": "string"
+                    },
+                    "multipleLicensesFulfillment": {
+                        "type": "boolean"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "netAmount": {
+                        "format": "double",
+                        "type": "number"
+                    },
+                    "nexwayFulfillmentId": {
+                        "type": "string"
+                    },
+                    "priceFunctionParameters": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    },
+                    "productId": {
+                        "type": "string"
+                    },
+                    "publisherRefId": {
+                        "type": "string"
+                    },
+                    "releaseDate": {
+                        "format": "date-time",
+                        "type": "string"
+                    },
+                    "subscriptionId": {
+                        "type": "string"
+                    },
+                    "trial": {
+                        "type": "boolean"
+                    },
+                    "variablesDetails": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/VariableDetails"
+                        },
+                        "type": "object"
+                    },
+                    "vatAmount": {
+                        "format": "double",
+                        "type": "number"
                     }
                 },
                 "type": "object"
@@ -1824,6 +1764,41 @@
                     "token": {
                         "description": "Token to initialize the password, to be sent to the end user only",
                         "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "PaymentInstrument": {
+                "properties": {
+                    "cardBin": {
+                        "type": "string"
+                    },
+                    "cardBrand": {
+                        "type": "string"
+                    },
+                    "cardExpiration": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "enum": [
+                            "CARD",
+                            "PAYPAL",
+                            "BANK_TRANSFER",
+                            "UNKNOWN"
+                        ],
+                        "type": "string"
+                    },
+                    "paymentTypeCategory": {
+                        "type": "string"
+                    },
+                    "paymentTypeId": {
+                        "type": "string"
+                    },
+                    "paypalEmail": {
+                        "type": "string"
+                    },
+                    "paypalPayerName": {
                         "type": "string"
                     }
                 },
@@ -2462,6 +2437,18 @@
                     "storeRoute": {
                         "$ref": "#/components/schemas/Route"
                     }
+                },
+                "type": "object"
+            },
+            "VariableDetails": {
+                "properties": {
+                    "desc": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "value": {}
                 },
                 "type": "object"
             },
@@ -4300,6 +4287,79 @@
                 ]
             }
         },
+        "/endusers/portal/orders/{orderId}/detail": {
+            "get": {
+                "description": "Only the fields the portal's order detail page renders, plus the payment instrument read from payment-proxy. A foreign order answers 404 like a missing one. If payment-proxy cannot be read, paymentInstrument is null and the call still answers 200.",
+                "operationId": "getEnduserOrderDetail",
+                "parameters": [
+                    {
+                        "description": "order id",
+                        "in": "path",
+                        "name": "orderId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EndUserOrderDetail"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found, or not owned by the end user"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Get the order detail shown on the end user portal",
+                "tags": [
+                    "EndUserPortal"
+                ]
+            }
+        },
         "/endusers/portal/orders/{orderId}/invoice": {
             "get": {
                 "operationId": "getEnduserInvoiceAsPdfv2",
@@ -5537,6 +5597,88 @@
                     }
                 },
                 "summary": "Get end user credit note as pdf",
+                "tags": [
+                    "EndUserPortal"
+                ]
+            }
+        },
+        "/endusers/portal/{id}/orders/{orderId}/detail": {
+            "get": {
+                "description": "Only the fields the portal's order detail page renders, plus the payment instrument read from payment-proxy. A foreign order answers 404 like a missing one. If payment-proxy cannot be read, paymentInstrument is null and the call still answers 200.",
+                "operationId": "getEnduserOrderDetail_1",
+                "parameters": [
+                    {
+                        "description": "End user id",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "order id",
+                        "in": "path",
+                        "name": "orderId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EndUserOrderDetail"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found, or not owned by the end user"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Get the order detail shown on the end user portal",
                 "tags": [
                     "EndUserPortal"
                 ]
