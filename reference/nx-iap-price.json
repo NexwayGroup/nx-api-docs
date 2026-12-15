@@ -65,9 +65,7 @@
                     "resourceType": {
                         "type": "string"
                     },
-                    "specific": {
-                        "type": "object"
-                    }
+                    "specific": {}
                 },
                 "type": "object"
             },
@@ -102,6 +100,7 @@
                         "type": "object"
                     },
                     "customerId": {
+                        "minLength": 1,
                         "type": "string"
                     },
                     "date": {
@@ -110,8 +109,10 @@
                     },
                     "productIdsList": {
                         "items": {
+                            "minLength": 1,
                             "type": "string"
                         },
+                        "minItems": 1,
                         "type": "array"
                     }
                 },
@@ -199,6 +200,7 @@
                         "type": "string"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -206,6 +208,7 @@
                         "description": "CrossSell price, two decimal places format",
                         "example": 12.99,
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "currency": {
@@ -244,7 +247,7 @@
                     },
                     "endDate": {
                         "description": "Price end date timestamp in milliseconds",
-                        "example": 1589439239780,
+                        "example": "1589439239780",
                         "format": "date-time",
                         "type": "string"
                     },
@@ -252,6 +255,7 @@
                         "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -260,6 +264,7 @@
                     "mandateValue": {
                         "description": "Mandate value",
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "marketingCampaignId": {
@@ -270,6 +275,7 @@
                         "description": "Recommended price, two decimal places format",
                         "example": 39.99,
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "originalId": {
@@ -300,7 +306,7 @@
                     },
                     "startDate": {
                         "description": "Price start date timestamp in milliseconds",
-                        "example": 1589439239780,
+                        "example": "1589439239780",
                         "format": "date-time",
                         "type": "string"
                     },
@@ -308,9 +314,11 @@
                         "description": "Upsell price, two decimal places format",
                         "example": 10.99,
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -318,6 +326,7 @@
                         "description": "Regular price, two decimal places format",
                         "example": 14.99,
                         "format": "double",
+                        "minimum": 0,
                         "type": "number"
                     },
                     "vatIncluded": {
@@ -378,6 +387,7 @@
                         "type": "string"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -398,6 +408,7 @@
                         "type": "object"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -436,6 +447,7 @@
                         "type": "array"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -455,6 +467,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -485,6 +500,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -810,7 +828,7 @@
                         "name": "date",
                         "required": false,
                         "schema": {
-                            "default": "2026-11-16T14:19:56.451Z",
+                            "default": "2026-12-09T13:56:05.289+00:00",
                             "format": "date-time",
                             "type": "string"
                         }
@@ -1581,6 +1599,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -1800,6 +1826,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
