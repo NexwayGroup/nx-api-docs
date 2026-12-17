@@ -8,6 +8,7 @@
                         "type": "number"
                     },
                     "currency": {
+                        "minProperties": 1,
                         "properties": {
                             "currencyCode": {
                                 "type": "string"
@@ -112,7 +113,7 @@
                     },
                     "streetAddress": {
                         "description": "Street address",
-                        "example": 2,
+                        "example": "2 cours tarb\u00e9, Appt B25",
                         "type": "string"
                     },
                     "title": {
@@ -122,7 +123,7 @@
                     },
                     "zipCode": {
                         "description": "Zip/postal code of town",
-                        "example": 75001,
+                        "example": "75001",
                         "type": "string"
                     }
                 },
@@ -151,12 +152,14 @@
                 "properties": {
                     "cancellationReasonId": {
                         "format": "int32",
+                        "minimum": 0,
                         "type": "integer"
                     },
                     "comment": {
                         "type": "string"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -165,9 +168,11 @@
                         "type": "integer"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "label": {
+                        "minLength": 1,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -183,6 +188,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -195,9 +201,7 @@
             },
             "CartProductCustomFields": {
                 "properties": {
-                    "customFields": {
-                        "type": "object"
-                    },
+                    "customFields": {},
                     "customFieldsId": {
                         "type": "string"
                     },
@@ -208,7 +212,6 @@
                 "type": "object"
             },
             "Company": {
-                "description": "EndUser company",
                 "properties": {
                     "apeCode": {
                         "type": "string"
@@ -232,7 +235,6 @@
                 "type": "object"
             },
             "ConsentFlags": {
-                "description": "Consent flags",
                 "properties": {
                     "newsletterOptin": {
                         "description": "Newsletter opt-in consent",
@@ -245,6 +247,7 @@
                 "properties": {
                     "cancellationReason": {
                         "description": "Cancellation reason reference ID",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "date": {
@@ -254,6 +257,7 @@
                     },
                     "id": {
                         "description": "Internal reference ID",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "type": {
@@ -274,7 +278,6 @@
                 "type": "object"
             },
             "Customer": {
-                "description": "Customer information",
                 "properties": {
                     "ecommercePartner": {
                         "type": "string"
@@ -420,6 +423,7 @@
                         "type": "boolean"
                     },
                     "tag": {
+                        "minLength": 1,
                         "type": "string"
                     }
                 },
@@ -472,7 +476,7 @@
                         "type": "number"
                     },
                     "discountTestOrder": {
-                        "default": "false",
+                        "default": false,
                         "description": "Show if order is test",
                         "readOnly": true,
                         "type": "boolean"
@@ -574,7 +578,6 @@
                 "type": "object"
             },
             "EndUser": {
-                "description": "End-user information",
                 "properties": {
                     "accountCreated": {
                         "description": "Indicates if an account was created by the end-user",
@@ -606,8 +609,6 @@
                     "city": {
                         "description": "EndUser city",
                         "example": "N\u00eemes",
-                        "maxLength": 200,
-                        "minLength": 0,
                         "type": "string"
                     },
                     "company": {
@@ -617,7 +618,6 @@
                     "consumerType": {
                         "description": "End-user consumer type, company or personal",
                         "example": "company",
-                        "pattern": "^(company|personal)$",
                         "type": "string"
                     },
                     "country": {
@@ -627,7 +627,6 @@
                     },
                     "cpf": {
                         "description": "Brazilian individual taxpayer registry number (cpf)",
-                        "pattern": "^(\\d{3}.\\d{3}.\\d{3}-\\d{2})$",
                         "type": "string"
                     },
                     "email": {
@@ -642,8 +641,6 @@
                     "firstName": {
                         "description": "EndUser first name. Could be null for an anonymous end-user",
                         "example": "John",
-                        "maxLength": 160,
-                        "minLength": 0,
                         "type": "string"
                     },
                     "id": {
@@ -654,8 +651,6 @@
                     "lastName": {
                         "description": "EndUser last name. Could be null for an anonymous end-user",
                         "example": "Doe",
-                        "maxLength": 160,
-                        "minLength": 0,
                         "type": "string"
                     },
                     "locale": {
@@ -679,15 +674,11 @@
                     "region": {
                         "description": "End-user region code",
                         "example": "FR-RE",
-                        "maxLength": 50,
-                        "minLength": 0,
                         "type": "string"
                     },
                     "regionName": {
                         "description": "Name of the end-user's region",
                         "example": "Occitanie",
-                        "maxLength": 50,
-                        "minLength": 0,
                         "type": "string"
                     },
                     "requiresVatCheck": {
@@ -710,9 +701,7 @@
                     },
                     "streetAddress": {
                         "description": "EndUser street address",
-                        "example": 19,
-                        "maxLength": 255,
-                        "minLength": 0,
+                        "example": "19 Avenue Feuch\u00e8res",
                         "type": "string"
                     },
                     "taxExemptionEligible": {
@@ -735,9 +724,7 @@
                     },
                     "zipCode": {
                         "description": "End-user Zip Code",
-                        "example": 30000,
-                        "maxLength": 50,
-                        "minLength": 0,
+                        "example": "30000",
                         "type": "string"
                     }
                 },
@@ -760,9 +747,7 @@
                         "type": "string"
                     },
                     "metadata": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "type": "object"
                     },
                     "name": {
@@ -791,9 +776,7 @@
                     "resourceType": {
                         "type": "string"
                     },
-                    "specific": {
-                        "type": "object"
-                    }
+                    "specific": {}
                 },
                 "type": "object"
             },
@@ -879,7 +862,6 @@
                 "type": "object"
             },
             "FullPrice": {
-                "description": "Detailed breakdown of the amount",
                 "properties": {
                     "currency": {
                         "description": "Purchase currency (ISO-4217 format)",
@@ -1043,7 +1025,6 @@
                 "type": "object"
             },
             "FullPriceView": {
-                "description": "All information related to renewing price",
                 "properties": {
                     "currency": {
                         "description": "Purchase currency (ISO-4217 format)",
@@ -1113,6 +1094,7 @@
             "History": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -1124,6 +1106,7 @@
                         "$ref": "#/components/schemas/Event"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -1137,6 +1120,7 @@
                         "writeOnly": true
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -1144,7 +1128,6 @@
                 "type": "object"
             },
             "Invoice": {
-                "description": "Receipt information",
                 "properties": {
                     "date": {
                         "description": "Invoice creation date",
@@ -1177,7 +1160,6 @@
                 "type": "object"
             },
             "LastPaymentError": {
-                "description": "Last payment error",
                 "properties": {
                     "code": {
                         "type": "string"
@@ -1406,9 +1388,7 @@
                         "type": "string"
                     },
                     "remotePriceParameters": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "description": "Remote price parameters",
                         "type": "object"
                     },
@@ -1517,6 +1497,7 @@
                         "type": "boolean"
                     },
                     "activationLink": {
+                        "pattern": "",
                         "type": "string"
                     },
                     "compatId": {
@@ -1524,6 +1505,7 @@
                         "type": "string"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -1571,6 +1553,7 @@
                         "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -1601,22 +1584,8 @@
                         "type": "string"
                     },
                     "processingEvent": {
-                        "description": "Line item history of processing events",
-                        "items": {
-                            "$ref": "#/components/schemas/ProcessingEvent"
-                        },
-                        "properties": {
-                            "empty": {
-                                "type": "boolean"
-                            },
-                            "first": {
-                                "$ref": "#/components/schemas/ProcessingEvent"
-                            },
-                            "last": {
-                                "$ref": "#/components/schemas/ProcessingEvent"
-                            }
-                        },
-                        "type": "array"
+                        "$ref": "#/components/schemas/ProcessingEvents",
+                        "description": "Line item history of processing events"
                     },
                     "processingStatus": {
                         "description": "Line item processing status",
@@ -1667,6 +1636,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -1825,6 +1795,7 @@
                         "type": "string"
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -2041,7 +2012,7 @@
                     },
                     "generationId": {
                         "description": "Subscription number generation",
-                        "example": 1,
+                        "example": "1",
                         "type": "string"
                     },
                     "geoZones": {
@@ -2056,6 +2027,7 @@
                         "uniqueItems": true
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "initialCurrency": {
@@ -2362,7 +2334,22 @@
                         "writeOnly": true
                     },
                     "processingEvent": {
-                        "description": "List of order processing events"
+                        "description": "List of order processing events",
+                        "items": {
+                            "$ref": "#/components/schemas/ProcessingEvent"
+                        },
+                        "properties": {
+                            "empty": {
+                                "type": "boolean"
+                            },
+                            "first": {
+                                "$ref": "#/components/schemas/ProcessingEvent"
+                            },
+                            "last": {
+                                "$ref": "#/components/schemas/ProcessingEvent"
+                            }
+                        },
+                        "type": "object"
                     },
                     "promoteOneClickPayment": {
                         "description": "Indicates if one-click payment is promoted",
@@ -2409,7 +2396,7 @@
                     },
                     "resellerPIN": {
                         "description": "Reseller PIN",
-                        "example": 123456,
+                        "example": "123456",
                         "type": "string"
                     },
                     "salesFlag": {
@@ -2425,7 +2412,10 @@
                     "scenario": {
                         "description": "A dynamic token used to customize the frontend UI and communication templates. Common values include 'acquisition', 'retention', and 'upgrade', though others may be supported.",
                         "example": "acquisition",
-                        "type": "string"
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     },
                     "selfRenew": {
                         "description": "Indicates if the subscription was renewed manually by the end user via the self-renew flow",
@@ -2541,7 +2531,7 @@
                         "type": "array"
                     },
                     "testOrder": {
-                        "default": "false",
+                        "default": false,
                         "description": "Indicates if the order is a test order",
                         "type": "boolean"
                     },
@@ -2559,6 +2549,7 @@
                         "type": "number"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -3221,13 +3212,12 @@
                         "type": "string"
                     },
                     "metadata": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "type": "object"
                     },
                     "name": {
                         "description": "Name",
+                        "minLength": 1,
                         "readOnly": true,
                         "type": "string"
                     },
@@ -3262,11 +3252,12 @@
                         "$ref": "#/components/schemas/ProcessingEvent"
                     }
                 },
-                "type": "array"
+                "type": "object"
             },
             "ProductCustomFields": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -3275,6 +3266,7 @@
                         "type": "integer"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -3294,6 +3286,7 @@
                         "type": "array"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -3323,6 +3316,12 @@
                     "quantity": {
                         "format": "int32",
                         "type": "integer"
+                    },
+                    "subProducts": {
+                        "items": {
+                            "$ref": "#/components/schemas/ProductSummary"
+                        },
+                        "type": "array"
                     },
                     "trial": {
                         "type": "boolean"
@@ -3526,7 +3525,10 @@
                     "filteringFieldsForB2B": {
                         "description": "List of fields used to fetch remote price for B2B",
                         "examples": [
-                            "[\"seats\",\"licenseId\"]"
+                            [
+                                "seats",
+                                "licenseId"
+                            ]
                         ],
                         "items": {
                             "type": "string"
@@ -3536,7 +3538,10 @@
                     "filteringFieldsForB2C": {
                         "description": "List of fields used to fetch remote price for B2C",
                         "examples": [
-                            "[\"seats\",\"licenseId\"]"
+                            [
+                                "seats",
+                                "licenseId"
+                            ]
                         ],
                         "items": {
                             "type": "string"
@@ -3555,7 +3560,7 @@
                     },
                     "lifeTimeUnit": {
                         "description": "LifetimeUnit",
-                        "example": 1,
+                        "example": "1",
                         "type": "string"
                     },
                     "lifeTimeValue": {
@@ -3569,6 +3574,7 @@
             "Resource": {
                 "properties": {
                     "url": {
+                        "pattern": "",
                         "type": "string"
                     }
                 },
@@ -3730,6 +3736,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -3759,6 +3768,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -3790,6 +3802,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -3812,13 +3827,14 @@
             "SearchResultObject": {
                 "properties": {
                     "items": {
-                        "items": {
-                            "type": "object"
-                        },
+                        "items": {},
                         "type": "array"
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -3850,6 +3866,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -3880,6 +3899,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -3909,6 +3931,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -4029,7 +4054,6 @@
                 "type": "object"
             },
             "Store": {
-                "description": "Store information",
                 "properties": {
                     "allowOrderDetailsOnCheckoutConfirmation": {
                         "description": "Indicates if order details are allowed on checkout confirmation",
@@ -4107,7 +4131,6 @@
                 "type": "object"
             },
             "TaxDeclaration": {
-                "description": "Tax declaration details",
                 "properties": {
                     "additionalProperties": {
                         "additionalProperties": {
@@ -4259,9 +4282,7 @@
                     "label": {
                         "type": "string"
                     },
-                    "value": {
-                        "type": "object"
-                    }
+                    "value": {}
                 },
                 "type": "object"
             },
@@ -4874,6 +4895,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -5186,6 +5215,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -5425,6 +5462,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
@@ -6032,6 +6077,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
@@ -7067,6 +7120,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
