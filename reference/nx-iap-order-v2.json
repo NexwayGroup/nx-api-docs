@@ -291,37 +291,13 @@
                         "readOnly": true,
                         "type": "string"
                     },
-                    "multiplePaymentsValidityDuration": {
-                        "description": "Duration in days for multiple payments validity",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
                     "name": {
                         "description": "Customer name",
                         "type": "string"
                     },
-                    "quoteSubscriptionValidityDuration": {
-                        "description": "Duration in days for quote subscription validity",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
-                    "quoteValidityDuration": {
-                        "description": "Duration in days for quote validity",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
                     "remotePriceFiltering": {
                         "$ref": "#/components/schemas/RemotePriceFiltering",
                         "description": "Remote price configuration"
-                    },
-                    "retryPaymentValidityDuration": {
-                        "description": "Duration in days to define payment deadline",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
                     },
                     "status": {
                         "description": "Customer status TRIAL/RUNNING",
@@ -3596,17 +3572,6 @@
                 },
                 "type": "object"
             },
-            "Route": {
-                "properties": {
-                    "hostname": {
-                        "type": "string"
-                    },
-                    "pathPrefix": {
-                        "type": "string"
-                    }
-                },
-                "type": "object"
-            },
             "SearchField": {
                 "properties": {
                     "path": {
@@ -4075,11 +4040,6 @@
                         "description": "Indicates if order details are allowed on checkout confirmation",
                         "type": "boolean"
                     },
-                    "allowQuotes": {
-                        "description": "Indicates if quotes are allowed",
-                        "type": "boolean",
-                        "writeOnly": true
-                    },
                     "bannerInvoice": {
                         "description": "Invoice banner URL",
                         "type": "string"
@@ -4092,41 +4052,9 @@
                         "description": "Reference ID of store service",
                         "type": "string"
                     },
-                    "multiplePaymentsValidityDuration": {
-                        "description": "Multiple payments validity duration in days",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
                     "name": {
                         "description": "Name",
                         "type": "string"
-                    },
-                    "quoteSubscriptionValidityDuration": {
-                        "description": "Quote subscription validity duration in days",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
-                    "quoteValidityDuration": {
-                        "description": "Quote validity duration in days",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
-                    "retryPaymentValidityDuration": {
-                        "description": "Retry payment validity duration in days",
-                        "format": "int64",
-                        "type": "integer",
-                        "writeOnly": true
-                    },
-                    "routes": {
-                        "description": "List of routes",
-                        "items": {
-                            "$ref": "#/components/schemas/Route"
-                        },
-                        "type": "array",
-                        "writeOnly": true
                     },
                     "sendAlternativeCommunicationsForSubscriptionWithNonRecurringPayment": {
                         "description": "Indicates if alternative emails should be sent or not",
