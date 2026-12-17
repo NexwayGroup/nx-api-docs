@@ -210,6 +210,13 @@
                         ],
                         "type": "string"
                     },
+                    "nextRetryAt": {
+                        "description": "next automatic retry date",
+                        "examples": [
+                            1516370825
+                        ],
+                        "type": "string"
+                    },
                     "notificationDefinitionId": {
                         "description": "notification definition ID",
                         "examples": [
@@ -259,8 +266,15 @@
                         ],
                         "type": "string"
                     },
+                    "retryUntil": {
+                        "description": "date after which the notification is not retried automatically anymore",
+                        "examples": [
+                            1516370825
+                        ],
+                        "type": "string"
+                    },
                     "status": {
-                        "description": "InProgress|Done|Error",
+                        "description": "InProgress|Done|Error|NonRetriable|RetryExpired",
                         "examples": [
                             "Done"
                         ],
@@ -449,6 +463,20 @@
                     "id": {
                         "deprecated": true,
                         "type": "string"
+                    },
+                    "ignoredErrors": {
+                        "description": "HTTP error codes (400 to 599) for which a failed notification is not retried and is moved to NON_RETRIABLE status",
+                        "examples": [
+                            [
+                                400,
+                                405
+                            ]
+                        ],
+                        "items": {
+                            "format": "int32",
+                            "type": "integer"
+                        },
+                        "type": "array"
                     },
                     "lastUpdateReason": {
                         "type": "string"
@@ -3450,6 +3478,7 @@
         },
         "/notification/notifications/{id}/add-retries/{nbRetries}": {
             "put": {
+                "description": "When a retry policy is configured, the notification is resent right away once and nbRetries is ignored",
                 "operationId": "addRetries",
                 "parameters": [
                     {
@@ -3462,7 +3491,7 @@
                         }
                     },
                     {
-                        "description": "number of retries ",
+                        "description": "number of retries, ignored when a retry policy is configured",
                         "in": "path",
                         "name": "nbRetries",
                         "required": true,
@@ -3961,7 +3990,7 @@
         }
     ],
     "x-notification-reference": {
-        "generatedAt": "Mon Dec 14 13:11:28 GMT 2026",
+        "generatedAt": "Wed Dec 16 09:26:33 GMT 2026",
         "notificationDefinitions": {
             "Abandoned Cart Notification": {
                 "content": "ABANDONED_CART",
