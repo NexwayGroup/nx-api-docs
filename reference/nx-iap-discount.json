@@ -216,9 +216,7 @@
                     {
                         "properties": {
                             "codes": {
-                                "additionalProperties": {
-                                    "type": "object"
-                                },
+                                "additionalProperties": {},
                                 "type": "object"
                             },
                             "maxUsePerEndUser": {
@@ -279,7 +277,7 @@
                         "type": "object"
                     },
                     "applyOnNetPrice": {
-                        "default": "false",
+                        "default": false,
                         "description": "Apply discount on net price instead gross",
                         "type": "boolean"
                     },
@@ -323,6 +321,7 @@
                         "uniqueItems": true
                     },
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -351,9 +350,7 @@
                         "type": "number"
                     },
                     "dynamicVariables": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "description": "Dynamic variables",
                         "type": "object"
                     },
@@ -404,6 +401,7 @@
                         "type": "boolean"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -440,6 +438,7 @@
                         "type": "string"
                     },
                     "name": {
+                        "minLength": 1,
                         "type": "string"
                     },
                     "offerSubSource": {
@@ -498,7 +497,9 @@
                             "PURCHASE",
                             "MANUAL_RENEWAL",
                             "SUBSCRIPTION"
-                        ]
+                        ],
+                        "items": {},
+                        "type": "array"
                     },
                     "startDate": {
                         "description": "Discount start date timestamp in milliseconds",
@@ -549,7 +550,7 @@
                         "type": "array"
                     },
                     "testOrder": {
-                        "default": "false",
+                        "default": false,
                         "description": "To show if the order is test",
                         "type": "boolean"
                     },
@@ -561,6 +562,7 @@
                         "type": "object"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -647,6 +649,7 @@
                         "type": "array"
                     },
                     "tag": {
+                        "minLength": 1,
                         "type": "string"
                     }
                 },
@@ -709,6 +712,7 @@
             "DiscountUsage": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -732,6 +736,7 @@
                         "type": "string"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -748,6 +753,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     },
@@ -773,6 +779,7 @@
                     },
                     "customerId": {
                         "description": "Customer Id discount applied to",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "discountCode": {
@@ -781,10 +788,12 @@
                     },
                     "discountId": {
                         "description": "Discount Id",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "endUserEmail": {
                         "description": "Email used",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "endUserId": {
@@ -793,10 +802,12 @@
                     },
                     "orderId": {
                         "description": "Order Id discount applied to",
+                        "minLength": 1,
                         "type": "string"
                     },
                     "storeId": {
                         "description": "Store Id discount applied to",
+                        "minLength": 1,
                         "type": "string"
                     }
                 },
@@ -874,7 +885,11 @@
             "DiscountedPriceBeautifier": {
                 "properties": {
                     "createDate": {
+                        "deprecated": true,
                         "format": "date-time",
+                        "type": "string"
+                    },
+                    "customerId": {
                         "type": "string"
                     },
                     "dbVersion": {
@@ -882,6 +897,7 @@
                         "type": "integer"
                     },
                     "id": {
+                        "deprecated": true,
                         "type": "string"
                     },
                     "lastUpdateReason": {
@@ -904,6 +920,7 @@
                         "type": "string"
                     },
                     "updateDate": {
+                        "deprecated": true,
                         "format": "date-time",
                         "type": "string"
                     }
@@ -947,9 +964,7 @@
                     "resourceType": {
                         "type": "string"
                     },
-                    "specific": {
-                        "type": "object"
-                    }
+                    "specific": {}
                 },
                 "type": "object"
             },
@@ -1222,9 +1237,7 @@
                         "$ref": "#/components/schemas/FullPrice"
                     },
                     "priceFunctionParametersValues": {
-                        "additionalProperties": {
-                            "type": "object"
-                        },
+                        "additionalProperties": {},
                         "type": "object"
                     },
                     "publisherRefId": {
@@ -1263,6 +1276,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -1293,6 +1309,9 @@
                     "last": {
                         "type": "boolean"
                     },
+                    "nextToken": {
+                        "type": "string"
+                    },
                     "number": {
                         "format": "int32",
                         "type": "integer"
@@ -1322,6 +1341,9 @@
                     },
                     "last": {
                         "type": "boolean"
+                    },
+                    "nextToken": {
+                        "type": "string"
                     },
                     "number": {
                         "format": "int32",
@@ -2307,6 +2329,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -2670,6 +2700,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -2809,6 +2847,14 @@
                         "in": "path",
                         "name": "id",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "required": false,
                         "schema": {
                             "type": "string"
                         }
