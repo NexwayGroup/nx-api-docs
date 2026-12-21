@@ -4082,6 +4082,16 @@
                         },
                         "description": "Not Found"
                     },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "An upgrade of the previous line item already exists (and has not failed or been canceled)"
+                    },
                     "500": {
                         "content": {
                             "application/json": {
