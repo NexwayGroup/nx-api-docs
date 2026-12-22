@@ -1655,23 +1655,32 @@
             "com.nx.notification.model.payload.enduser.EndUserDetails": {
                 "properties": {
                     "city": {
-                        "description": "City",
+                        "description": "City from the main billing address",
+                        "type": "string"
+                    },
+                    "consumerType": {
+                        "description": "Consumer type",
+                        "enum": [
+                            "endUser",
+                            "reseller",
+                            "company"
+                        ],
                         "type": "string"
                     },
                     "country": {
-                        "description": "Alpha-2 country code",
+                        "description": "Alpha-2 country code from the main billing address",
                         "type": "string"
                     },
                     "customerId": {
-                        "description": "Customer identifier the end user belongs to",
+                        "description": "Customer identifier",
                         "type": "string"
                     },
                     "email": {
-                        "description": "End user email address",
+                        "description": "End user email",
                         "type": "string"
                     },
                     "firstName": {
-                        "description": "First name",
+                        "description": "End user first name",
                         "type": "string"
                     },
                     "id": {
@@ -1679,25 +1688,24 @@
                         "type": "string"
                     },
                     "lastName": {
-                        "description": "Last name",
+                        "description": "End user last name",
                         "type": "string"
                     },
                     "locale": {
-                        "description": "Locale used by the end user, e.g. `fr-FR`",
+                        "description": "End user locale, e.g. `fr-FR`",
                         "type": "string"
                     },
                     "region": {
-                        "description": "Region code, e.g. `FR-MQ`",
+                        "description": "Region from the main billing address, e.g. `FR-MQ`",
                         "type": "string"
                     },
                     "storeId": {
-                        "description": "Store identifier the end user belongs to",
+                        "description": "Store identifier",
                         "type": "string"
                     }
                 },
                 "required": [
                     "country",
-                    "customerId",
                     "email",
                     "id",
                     "locale",
@@ -3990,8 +3998,15 @@
         }
     ],
     "x-notification-reference": {
-        "generatedAt": "Wed Dec 16 09:26:33 GMT 2026",
+        "generatedAt": "Fri Dec 18 09:09:48 GMT 2026",
         "notificationDefinitions": {
+            "Abandoned Cart": {
+                "content": "ABANDONED_CART",
+                "payloadSchema": "com.nx.notification.model.payload.AbandonedCartNotification",
+                "payloadSchemaRef": "#/components/schemas/com.nx.notification.model.payload.AbandonedCartNotification",
+                "subject": "Cart",
+                "type": "abandoned"
+            },
             "Abandoned Cart Notification": {
                 "content": "ABANDONED_CART",
                 "payloadSchema": "com.nx.notification.model.payload.AbandonedCartNotification",
@@ -4455,7 +4470,7 @@
             "SUBSCRIPTION_PAYMENT_METHOD_REPLAYABILITY_CHANGED": "#/components/schemas/com.nx.notification.model.payload.subscription.PaymentMethodReplayabilityChangedNotification",
             "TAX_RATE": "#/components/schemas/com.nx.notification.model.payload.TaxRateNotification"
         },
-        "totalDefinitions": 78,
-        "uniqueContents": 63
+        "totalDefinitions": 79,
+        "uniqueContents": 64
     }
 }
