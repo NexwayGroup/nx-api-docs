@@ -1704,6 +1704,10 @@
                     "Indicates if send email or not in when fail in payment process failed": {
                         "type": "boolean"
                     },
+                    "abortionReason": {
+                        "description": "Reason of abortion of the order",
+                        "type": "string"
+                    },
                     "allowPaymentMethodRegistration": {
                         "description": "Indicates if payment method registration is authorized",
                         "example": true,
@@ -2161,6 +2165,7 @@
                         "description": "Sub source that should be used for OFFER source. It is mandatory to use it, if OFFER is the discount source",
                         "enum": [
                             "SUSPEND",
+                            "SUSPEND_IN_DUNNING",
                             "RESUME",
                             "PAYMENT_FAILURE"
                         ],
