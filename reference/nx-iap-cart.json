@@ -4868,78 +4868,6 @@
                 "x-operationWeight": "200"
             }
         },
-        "/carts/public/{id}/sendByMail": {
-            "post": {
-                "description": "Send cart to the mail of end user in the given cart id",
-                "operationId": "sendByEmail",
-                "parameters": [
-                    {
-                        "description": "Cart id",
-                        "in": "path",
-                        "name": "id",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success"
-                    },
-                    "400": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Bad Request"
-                    },
-                    "403": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Forbidden"
-                    },
-                    "404": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Not Found"
-                    },
-                    "500": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/NormalizeException"
-                                }
-                            }
-                        },
-                        "description": "Failure"
-                    }
-                },
-                "security": [
-                    {
-                        "none": []
-                    }
-                ],
-                "summary": "Send cart by mail",
-                "tags": [
-                    "Public"
-                ],
-                "x-operationWeight": "100"
-            }
-        },
         "/carts/public/{id}/wantedProducts": {
             "put": {
                 "description": "Update products for the given cart id",
@@ -5309,6 +5237,83 @@
                     "Cart"
                 ],
                 "x-operationWeight": "200"
+            }
+        },
+        "/carts/{id}/sendByMail": {
+            "post": {
+                "description": "Send cart to the mail of end user in the given cart id",
+                "operationId": "sendByEmail",
+                "parameters": [
+                    {
+                        "description": "Cart id",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NormalizeException"
+                                }
+                            }
+                        },
+                        "description": "Failure"
+                    }
+                },
+                "summary": "Send cart by mail",
+                "tags": [
+                    "Cart"
+                ],
+                "x-operationWeight": "100"
             }
         },
         "/carts/{id}/wantedProducts": {
